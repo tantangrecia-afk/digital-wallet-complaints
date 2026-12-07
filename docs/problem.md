@@ -1,38 +1,30 @@
-#### \# Dataset: CFPB Consumer Complaint Database
+# Dataset: CFPB Consumer Complaint Database
 
-##### 
+## Phase 1: Framing the problem
 
-1. ###### \##Framing the problem
+### What is the problem?
 
+Customers have many different kinds of complaints, and the support team doesn't know which problem to solve first.
 
+### What is the decision to be made?
 
-* What is the problem?
+The support team wants to identify which complaint problem to resolve first.
 
-Customers have many different kinds of complaints and the support doesn't know what problems to solve first.
+### What is in the scope?
 
-* What is the decision to be made?
+US digital wallet complaints from December 2023 to November 2026.
 
-The support team wants to identify what complaints to resolve first.
+### What do I already know?
 
-* What is in the scope?
+- There are about 43,000 complaints.
+- The biggest group is unauthorized transactions and other transaction problems.
+- There was a jump in complaints in January 2025.
+- About 70% of the complaints are about two companies: Block and PayPal.
 
-US Digital wallet complaints ranging from December 2023 to November 2026.
+### What answer is needed?
 
-* What I already know?
+A clear pick on what to resolve first, with evidence.
 
-> About 43,000 complaints.
+### How will the results be used?
 
-> One of the biggest group is unauthorized transactions and other transaction problems.
-
-> There is a jump of complaints in January 2025.
-
-> 70% are the following two companies: Block and Paypal.
-
-* What answer is needed?
-
-A clear pick on what to resolve first with evidences.
-
-* How will the results be used?
-
-Manager of the support team will use what we think is a must to resolve first so that they may decide what the team will work on first.
-
+The support team's manager will use our recommendation to decide what the team will work on first.
