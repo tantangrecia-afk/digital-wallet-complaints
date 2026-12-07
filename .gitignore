@@ -1,0 +1,15 @@
+# Raw data (the README explains how to download it)
+data/
+# Working notes
+STATUS.md
+assumptions.md
+0*-*.md
+01-problem.snapshot.md
+actions.md
+brief.md
+PORTFOLIO.md
+results/
+# Secrets and local files
+.env
+*.cnf
+*.tmp
