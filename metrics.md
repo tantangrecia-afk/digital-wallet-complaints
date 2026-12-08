@@ -1,11 +1,11 @@
 # Metrics: Digital wallet complaints
 
-**Status:** Approved · **Version:** v1 · **Approved:** 2026-12-07
+**Status:** Approved · **Version:** v2 · **Approved:** 2026-12-08
 **Based on:** none (file source: CFPB Consumer Complaint Database)
 
 This file defines each number in the project. All worked examples use **made-up numbers**. Check values will be added once the data is saved.
 
-**Base filter for every metric:** sub-product is "Mobile or digital wallet", and date received is from 2023-12-01 up to, but not including, 2026-12-01.
+**Base filter for every metric:** sub-product is "Mobile or digital wallet", and date received is from 2023-12-01 up to, but not including, 2026-11-01.
 
 ## Metrics
 
@@ -15,12 +15,12 @@ This file defines each number in the project. All worked examples use **made-up 
 | Plain meaning | How many complaints were received |
 | Formula | `COUNT(DISTINCT complaint_id)` |
 | Filter | Base filter; all response types count |
-| Date field · grain | Date received · month or Dec–Nov year |
+| Date field · grain | Date received · month or Nov–Oct year |
 | Comparisons | Complete months only, over periods of equal length |
 | Required label | The period shown |
 | Source | CFPB |
 | Power BI measure | `Complaints` |
-| Check value | Pending: total for the 36 months |
+| Check value | Pending: total for the 35 months |
 | Counter-metric | None: fewer complaints can also mean fewer users or less reporting |
 | Worked example | See below |
 | Second route | Excel PivotTable count |
@@ -40,10 +40,10 @@ Complaints = **2**.
 |---|---|
 | Plain meaning | Out of all complaints, the percentage about one problem |
 | Formula | `complaints for the issue / complaints for all issues` |
-| Filter | Base filter, latest year: 2025-12-01 to 2026-11-30 |
-| Date field · grain | Date received · Dec–Nov year |
+| Filter | Base filter, latest year: 2025-11-01 to 2026-10-31 |
+| Date field · grain | Date received · Nov–Oct year |
 | Comparisons | Between problems in the same period |
-| Required label | "Dec 2025–Nov 2026" |
+| Required label | "Nov 2025–Oct 2026" |
 | Source | CFPB |
 | Power BI measure | `Complaint Share` |
 | Check value | All shares add up to 100%; values pending |
@@ -58,10 +58,10 @@ Complaints = **2**.
 |---|---|
 | Plain meaning | How much complaints rose or fell from the previous year |
 | Formula | `(latest year - previous year) / previous year` |
-| Filter | Base filter. Latest: Dec 2025–Nov 2026. Previous: Dec 2024–Nov 2025 |
-| Date field · grain | Date received · Dec–Nov year |
+| Filter | Base filter. Latest: Nov 2025–Oct 2026. Previous: Nov 2024–Oct 2025 |
+| Date field · grain | Date received · Nov–Oct year |
 | Comparisons | Full year against full year. With fewer than 30 complaints in the previous year, show counts only |
-| Required label | "vs previous Dec–Nov year", plus the version without January |
+| Required label | "vs previous Nov–Oct year", plus the version without January |
 | Source | CFPB |
 | Power BI measure | `Complaints YoY %`, `Complaints YoY % (no January)` |
 | Check value | Pending: both yearly totals |
@@ -86,7 +86,7 @@ A high January in the previous year makes growth look smaller.
 | Plain meaning | Out of all closed complaints, the percentage closed with money back |
 | Formula | `"Closed with monetary relief" / all closed complaints` |
 | Filter | Base filter, latest year. Closed = closed with explanation, non-monetary relief or monetary relief. Leaves out "In progress" and "Untimely response" |
-| Date field · grain | Date received · Dec–Nov year |
+| Date field · grain | Date received · Nov–Oct year |
 | Comparisons | Between problems in the same period. Also check complaints received through 2026-09-30, because recent cases have had less time to close |
 | Required label | "of closed complaints", plus the number left out |
 | Source | CFPB |
@@ -130,9 +130,10 @@ A low rate does not prove poor handling: the customer may not have been owed mon
 |---|---|---|
 | Problem | One of the 9 CFPB "Issue" values | The cause of a complaint |
 | Money back | "Closed with monetary relief" | A full refund |
-| Latest year | Dec 2025–Nov 2026 | Calendar year 2026 |
+| Latest year | Nov 2025–Oct 2026 | Calendar year 2026 |
 
 ## Changes
 | Version | Date | What changed | Why |
 |---|---|---|---|
 | v1 | 2026-12-07 | First version, approved | Not applicable |
+| v2 | 2026-12-08 | Period now ends October 31, 2026; years run November to October | November 2026 was not fully published yet. Changed before any results were calculated |

@@ -12,7 +12,7 @@ The support team wants to identify which complaint problem to resolve first.
 
 ### What is in the scope?
 
-US digital wallet complaints from December 2023 to November 2026.
+US digital wallet complaints from December 2023 to October 2026.
 
 ### What do I already know?
 

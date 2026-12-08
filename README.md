@@ -15,7 +15,7 @@ This portfolio project uses public US complaint data to help a fictional e-walle
 
 ## Data
 
-[CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/): mobile or digital wallet complaints, December 2023 to November 2026. The raw data is not stored in this repository.
+[CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/): mobile or digital wallet complaints, December 2023 to October 2026. The raw data is not stored in this repository.
 
 ## Tools
 
@@ -25,5 +25,6 @@ MySQL, Power BI
 
 - [Phase 1: Framing the problem](docs/problem.md)
 - [Phase 2: Checking the data](docs/data.md)
+- [Phase 3: Cleaning the data](docs/cleaning-log.md)
 - [Metric definitions](metrics.md)
 - [SQL scripts](sql/)
