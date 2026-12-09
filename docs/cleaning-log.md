@@ -60,6 +60,10 @@
 
 ![query Clean table](../images/03-query-clean-table.png)
 
+13. Lastly, I made a view called `wallet_complaints_analysis` with only the 5 columns that answers the questions we have, which are complaint_id, issue, date_received, company_response and company.
+
+![The analysis view has all 41,169 complaints](../images/03-analysis-view.png)
+
 ## What I found
 
 * 1035 complaints have "None" as the state.
@@ -80,3 +84,4 @@
 * I changed the company names to capitals to prevent 2 categories of the same company.
 * I kept the two Chime companies separate because after further investigation it is not the same company.
 * I left out November 2026 because not all of its complaints had been published yet, so including it would make our growth numbers look too low.
+* I kept the 12 columns in the cleaned table because we might need the other columns for different arguments, but this time I think that my analysis will only be needing 5 columns as they align on how we will answer our questions.
