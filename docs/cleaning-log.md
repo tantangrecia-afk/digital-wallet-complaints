@@ -60,7 +60,9 @@
 
 ![query Clean table](../images/03-query-clean-table.png)
 
-13. Lastly, I made a view called `wallet_complaints_analysis` with only the 5 columns that answers the questions we have, which are complaint_id, issue, date_received, company_response and company.
+13. I counted the complaints from November 1 to 30, 2026 in the raw table (1,767) to check how many were left out.
+
+14. Lastly, I made a view called `wallet_complaints_analysis` with only the 5 columns that answers the questions we have, which are complaint_id, issue, date_received, company_response and company.
 
 ![The analysis view has all 41,169 complaints](../images/03-analysis-view.png)
 
