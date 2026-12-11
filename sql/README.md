@@ -27,3 +27,4 @@ Run in this order in MySQL 8.0. The scripts use a schema called `analysis_work`.
 | 130 | `sql/04_q3_money_back_rate.sql` | nothing | Q3: money-back rate for each problem |
 | 140 | `sql/04_q4_top_companies.sql` | nothing | Q4: top 5 companies by complaints |
 | 150 | `sql/04_q4_growth_no_top2.sql` | nothing | Q4 check: share and growth without PayPal and Block |
+| 160 | `sql/04b_check.sql` | nothing | Phase 5: recalculates every Phase 4 number a second way (SUM, half-open dates) |

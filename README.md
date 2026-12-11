@@ -27,5 +27,6 @@ MySQL, Power BI
 - [Phase 2: Checking the data](docs/data.md)
 - [Phase 3: Cleaning the data](docs/cleaning-log.md)
 - [Phase 4: Finding the answer](docs/analysis.md)
+- [Phase 5: Checking the numbers](docs/numbers-check.md)
 - [Metric definitions](metrics.md)
 - [SQL scripts](sql/)
