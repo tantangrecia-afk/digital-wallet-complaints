@@ -26,6 +26,6 @@ MySQL, Power BI
 - [Phase 1: Framing the problem](docs/problem.md)
 - [Phase 2: Checking the data](docs/data.md)
 - [Phase 3: Cleaning the data](docs/cleaning-log.md)
-- [Phase 4: Finding the answer](docs/analysis.md) (numbers not yet checked)
+- [Phase 4: Finding the answer](docs/analysis.md)
 - [Metric definitions](metrics.md)
 - [SQL scripts](sql/)

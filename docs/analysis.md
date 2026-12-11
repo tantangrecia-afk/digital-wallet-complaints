@@ -58,7 +58,7 @@ To answer the following questions that will help the support team:
 
 * All four big problems grew by more than 10%: Managing, opening, or closing account (+76.0%), Trouble accessing funds (+55.5%), Unauthorized transactions (+42.6%), and Fraud or scam (+16.6%).
 * Overdraft, savings, or rewards features grew the most (+126.0%), but its numerical value is still quite small compared to the top movers we have.
-* Confusing or missing disclosures (−47.7%) and Confusing or misleading advertising (−13.7%) shrank with all months, so they became smaller problems.
+* Confusing or missing disclosures (−47.7%) and Confusing or misleading advertising (−13.7%) fell with all months, but the drop comes from the January 2025 spike.
 * Without January, all four big problems still grew by more than 10%, and Unauthorized transactions grew even faster (+76.4%), so the answer that we had still holds.
 * Without January, Confusing or missing disclosures (+10.2%) and Confusing or misleading advertising (+37.7%) grew instead of shrinking, so their drop came from the January 2025 spike, not a real decline.
 
@@ -78,9 +78,9 @@ To answer the following questions that will help the support team:
 
 ### What I found
 
-* Overall, 8.9% of closed complaints got money back (1,807 of 20,344).
-* Unauthorized transactions got money back most often among the big four (15.0%), likely because the money was taken without the owner's approval, so it can be traced and returned.
-* Trouble accessing funds (3.7%) and Managing, opening, or closing account (1.8%) rarely got money back, likely because these problems are mostly about getting into or unlocking the account, not money that was lost.
+* Overall, 8.9% of closed complaints got money back (1,807 of 20,344). 254 complaints (223 in progress, 31 untimely) were left out. Using complaints through September 30, 2026, the rate is 8.7% overall and 14.7% for Unauthorized transactions, so the story stays the same.
+* Unauthorized transactions got money back most often among the big four (15.0%). One possible reason (not tested) is that the money was taken without the owner's approval, so it can be traced and returned.
+* Trouble accessing funds (3.7%) and Managing, opening, or closing account (1.8%) rarely got money back. One possible reason (not tested) is that these problems are mostly about getting into or unlocking the account, not money that was lost.
 * Overdraft, savings, or rewards features had the highest rate (18.5%), but it has only 108 closed complaints, the fewest of all.
 
 ---
@@ -106,8 +106,8 @@ To answer the following questions that will help the support team:
 * Without January, Unauthorized transactions is still the biggest (6,645) and all four still grew, so the pick stays the same without January.
 * PayPal (7,965) and Block (7,566) together have 75.4% of the latest year's complaints, so their top problem may show up as the biggest problem for the entire dataset.
 * Without PayPal and Block, Unauthorized transactions grew only +0.8%, so it fails the growing test. Only Trouble accessing funds passes (14.7% share, +14.9%), so the pick changes.
-* The pick is tentative, because PayPal and Block drove most of the growth in Unauthorized transactions.
-* **Answer:** Fix Unauthorized transactions first, mainly at PayPal and Block. Across the other wallets, Trouble accessing funds is the problem that is growing and should be watched.
+* The pick is tentative, because PayPal and Block account for 2,151 of the 2,163 extra Unauthorized complaints (99%).
+* **Answer (tentative):** Fix Unauthorized transactions first, mainly at PayPal and Block. Without them, the pick changes to Trouble accessing funds, the problem that is growing across the other companies and should be watched.
 
 ---
 
@@ -126,4 +126,4 @@ To answer the following questions that will help the support team:
 * "Closed with monetary relief" is reported by the company, so we can't be sure the money was really returned, or how much.
 * January 2025 had an unusual spike (about 3,455 complaints vs about 1,000 a month), and the data doesn't say why.
 * November 2026 was left out because it was not fully published yet, so it only covers until October 2026.
-* The reasons in my findings ("likely because...") are my best guesses, because complaint counts show what happened, not why it happened.
+* The reasons in my findings ("one possible reason (not tested)") are my best guesses, because complaint counts show what happened, not why it happened.
