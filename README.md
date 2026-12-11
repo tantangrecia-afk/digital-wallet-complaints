@@ -29,5 +29,6 @@ MySQL, Power BI
 - [Phase 4: Finding the answer](docs/analysis.md)
 - [Phase 5: Checking the numbers](docs/numbers-check.md)
 - [Phase 6: Showing the results](docs/results.md): [chart preview](results/charts.html) and [one-page brief](brief.md)
+- [Phase 7: Building the dashboard](docs/dashboard.md): Power BI project in [powerbi/](powerbi/)
 - [Metric definitions](metrics.md)
 - [SQL scripts](sql/)
