@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 478.07228519025222,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Complaints",
+          "nodeLineageTag": "d6dc5330-1353-46a4-b7f8-c19c4e648780",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 357,
+            "y": 0
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "984a0f42-b961-4794-9926-188111840e9d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 641,
+            "y": 36
+          },
+          "nodeIndex": "Check",
+          "nodeLineageTag": "06de08ab-c905-44b6-a215-d9218f0bb4e6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 925,
+            "y": 48
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "bbc2487c-3102-4712-877a-af6bb1cb61c3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 112.11693641406029,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

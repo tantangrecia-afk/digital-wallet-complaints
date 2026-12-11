@@ -1,0 +1,226 @@
+table _Measures
+	lineageTag: bbc2487c-3102-4712-877a-af6bb1cb61c3
+
+	measure Complaints = DISTINCTCOUNT ( Complaints[complaint_id] )
+		formatString: #,0
+		displayFolder: 1 Counts
+		lineageTag: 4c18213b-38d8-46f5-a595-45d548db640c
+
+	measure 'Latest year' =
+			
+			CALCULATE (
+			    [Complaints],
+			    DATESBETWEEN ( 'Calendar'[Date], DATE ( 2025, 11, 1 ), DATE ( 2026, 10, 31 ) )
+			)
+		formatString: #,0
+		displayFolder: 1 Counts
+		lineageTag: 11e0fa02-d267-459a-b211-43ea18de1c99
+
+	measure 'Previous year' =
+			
+			CALCULATE (
+			    [Complaints],
+			    DATESBETWEEN ( 'Calendar'[Date], DATE ( 2024, 11, 1 ), DATE ( 2025, 10, 31 ) )
+			)
+		formatString: #,0
+		displayFolder: 1 Counts
+		lineageTag: 483e8687-7a58-49eb-9234-a9865bfcb368
+
+	measure 'Latest year no Jan' =
+			
+			CALCULATE (
+			    [Complaints],
+			    DATESBETWEEN ( 'Calendar'[Date], DATE ( 2025, 11, 1 ), DATE ( 2026, 10, 31 ) ),
+			    'Calendar'[Month number] <> 1
+			)
+		formatString: #,0
+		displayFolder: 1 Counts
+		lineageTag: c434b2cc-5bd9-4354-8caf-192cd6c239aa
+
+	measure 'Previous year no Jan' =
+			
+			CALCULATE (
+			    [Complaints],
+			    DATESBETWEEN ( 'Calendar'[Date], DATE ( 2024, 11, 1 ), DATE ( 2025, 10, 31 ) ),
+			    'Calendar'[Month number] <> 1
+			)
+		formatString: #,0
+		displayFolder: 1 Counts
+		lineageTag: 8b7f3a18-9662-4a72-9be5-9422403f3623
+
+	measure 'Growth %' =
+			
+			DIVIDE ( [Latest year] - [Previous year], [Previous year] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Growth
+		lineageTag: 1b444726-a58e-4754-b0c8-6e5bdff82e2a
+
+	measure 'Growth % no Jan' =
+			
+			DIVIDE ( [Latest year no Jan] - [Previous year no Jan], [Previous year no Jan] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Growth
+		lineageTag: c470e8d0-c045-403a-b388-638f7decd3c5
+
+	measure 'Share %' =
+			
+			DIVIDE (
+			    [Latest year],
+			    CALCULATE ( [Latest year], REMOVEFILTERS ( Complaints[Problem], Complaints[issue] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Share
+		lineageTag: 0f1d2fd5-00da-4713-9621-8ee405cf30fd
+
+	measure 'Share % no Jan' =
+			
+			DIVIDE (
+			    [Latest year no Jan],
+			    CALCULATE ( [Latest year no Jan], REMOVEFILTERS ( Complaints[Problem], Complaints[issue] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Share
+		lineageTag: 387e9b4a-b6f4-48c1-b43c-ca74665e399b
+
+	measure 'Closed complaints' =
+			
+			CALCULATE (
+			    [Latest year],
+			    LEFT ( Complaints[company_response], 6 ) = "Closed"
+			)
+		formatString: #,0
+		displayFolder: 4 Money back
+		lineageTag: 26961e6b-9ce4-4b90-945c-0cd77207b7b6
+
+	measure 'Money back' =
+			
+			CALCULATE (
+			    [Latest year],
+			    Complaints[company_response] = "Closed with monetary relief"
+			)
+		formatString: #,0
+		displayFolder: 4 Money back
+		lineageTag: 31c49f59-3d50-4462-9145-fd0f0f0f2642
+
+	measure 'Money-back rate' =
+			
+			DIVIDE ( [Money back], [Closed complaints] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Money back
+		lineageTag: 8d9e3a82-c236-4bf9-a970-4cf7180be263
+
+	measure 'Selected check' =
+			
+			SELECTEDVALUE ( 'Check'[Check], "All months" )
+		displayFolder: 5 Chart 4 check
+		lineageTag: 8d937a07-2c3a-4d16-abbb-f8e2e1bce401
+
+	measure 'Check complaints' =
+			
+			SWITCH (
+			    [Selected check],
+			    "Without January", [Latest year no Jan],
+			    "Without PayPal & Block", CALCULATE ( [Latest year], Complaints[Company group] = "Other companies" ),
+			    [Latest year]
+			)
+		formatString: #,0
+		displayFolder: 5 Chart 4 check
+		lineageTag: 297a0f53-2a53-4fb4-98ad-64306bb8eadb
+
+	measure 'Check share %' =
+			
+			SWITCH (
+			    [Selected check],
+			    "Without January", [Share % no Jan],
+			    "Without PayPal & Block", CALCULATE ( [Share %], Complaints[Company group] = "Other companies" ),
+			    [Share %]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Chart 4 check
+		lineageTag: e421df82-3ba5-4a23-9dae-5b052f3bf0a1
+
+	measure 'Check growth %' =
+			
+			SWITCH (
+			    [Selected check],
+			    "Without January", [Growth % no Jan],
+			    "Without PayPal & Block", CALCULATE ( [Growth %], Complaints[Company group] = "Other companies" ),
+			    [Growth %]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Chart 4 check
+		lineageTag: 202fc370-18d5-4141-8a4a-361ca3483e50
+
+	measure 'Passes both' =
+			
+			IF ( [Check share %] >= 0.10 && [Check growth %] >= 0.10, 1, 0 )
+		formatString: #,0
+		displayFolder: 5 Chart 4 check
+		lineageTag: 1629186b-5d8d-4405-876c-58380151dfbf
+
+	measure 'Is pick' =
+			
+			VAR best =
+			    MAXX ( FILTER ( ALL ( Complaints[Problem] ), [Passes both] = 1 ), [Check complaints] )
+			RETURN
+			    IF ( [Passes both] = 1 && [Check complaints] = best, 1, 0 )
+		formatString: #,0
+		displayFolder: 5 Chart 4 check
+		lineageTag: 74aefe9a-1a0f-47d5-af03-0fba032d1c34
+
+	measure 'Pick name' =
+			
+			MAXX ( FILTER ( ALL ( Complaints[Problem] ), [Is pick] = 1 ), Complaints[Problem] )
+		displayFolder: 5 Chart 4 check
+		lineageTag: 9d429000-0f90-4404-8da3-f6d281743e35
+
+	measure 'Bar color' = IF ( SELECTEDVALUE ( Complaints[Problem] ) = "Unauthorized", "#A6808C", "#CCB7AE" )
+		displayFolder: 6 Page helpers
+		lineageTag: 190ebcb2-f85b-4a0f-81f0-37e8cc12d0f6
+
+	measure 'Dot color' = IF ( [Is pick] = 1, "#565264", IF ( [Passes both] = 1, "#A6808C", "#D6CFCB" ) )
+		displayFolder: 6 Page helpers
+		lineageTag: abd28013-76f8-4c91-839b-8a9319a43353
+
+	measure 'Money dot color' = IF ( SELECTEDVALUE ( Complaints[Problem] ) = "Unauthorized", "#565264", "#A6808C" )
+		displayFolder: 6 Page helpers
+		lineageTag: 1584ea12-8892-4ef6-a268-e63de315532b
+
+	measure 'Unauthorized share' = CALCULATE ( [Share %], Complaints[Problem] = "Unauthorized" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Page helpers
+		lineageTag: 2baab7c4-69d5-4b6e-abaa-6669384b80c0
+
+	measure 'Unauthorized growth' = CALCULATE ( [Growth %], Complaints[Problem] = "Unauthorized" )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Page helpers
+		lineageTag: ba6cbfd1-56d2-4156-ba7a-20ce71bc0bcb
+
+	measure 'Unauthorized money-back rate' = CALCULATE ( [Money-back rate], Complaints[Problem] = "Unauthorized" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Page helpers
+		lineageTag: bf9fe3d0-b7a2-41b1-8a5b-27206bc5cd55
+
+	measure 'Chart 4 title' = "4. Which problems pass both tests?   ★ Pick: " & [Pick name]
+		displayFolder: 6 Page helpers
+		lineageTag: e0b48877-da4f-4cc7-8856-36b9de21b54e
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 8a58bad4-465f-45c2-9b05-bc3a2f6938c9
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+

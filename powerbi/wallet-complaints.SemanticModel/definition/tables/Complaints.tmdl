@@ -1,0 +1,91 @@
+table Complaints
+	lineageTag: d6dc5330-1353-46a4-b7f8-c19c4e648780
+
+	column complaint_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dada3631-3dcd-43ca-ac80-e7964b10167d
+		summarizeBy: sum
+		sourceColumn: complaint_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue
+		dataType: string
+		lineageTag: 286990db-f220-4922-a923-6ed47a559946
+		summarizeBy: none
+		sourceColumn: issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_received
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b68e481f-68a1-4e0b-bc1c-2f5dee20456f
+		summarizeBy: none
+		sourceColumn: date_received
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column company_response
+		dataType: string
+		lineageTag: f6a2bd42-83a8-4b8a-9c23-f5f4213a4695
+		summarizeBy: none
+		sourceColumn: company_response
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 4fb6d8e4-6fd2-406a-857b-87c493ac984d
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company group' =
+			
+			IF (
+			    Complaints[company] IN { "PAYPAL HOLDINGS, INC", "BLOCK, INC." },
+			    "PayPal & Block",
+			    "Other companies"
+			)
+		lineageTag: 95054f13-1708-4095-917a-673fc8a033ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Problem =
+			
+			SWITCH (
+			    Complaints[issue],
+			    "Unauthorized transactions or other transaction problem", "Unauthorized",
+			    "Fraud or scam", "Fraud or scam",
+			    "Trouble accessing funds in your mobile or digital wallet", "Accessing funds",
+			    "Managing, opening, or closing your mobile wallet account", "Managing account",
+			    "Confusing or missing disclosures", "Disclosures",
+			    "Unexpected or other fees", "Unexpected fees",
+			    "Confusing or misleading advertising or marketing", "Advertising",
+			    "Problem adding money", "Adding money",
+			    "Overdraft, savings, or rewards features", "Overdraft/rewards",
+			    "CHECK ME"
+			)
+		lineageTag: 274a5eb8-b77d-4644-8417-aeb6e8eb694e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Complaints = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\tanta\Documents\digital-wallet-complaints\data\wallet_complaints_analysis.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"complaint_id", Int64.Type}, {"issue", type text}, {"date_received", type date}, {"company_response", type text}, {"company", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

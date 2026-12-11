@@ -1,0 +1,201 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2165144cb945cec2151d",
+  "position": {
+    "x": 10,
+    "y": 0,
+    "z": 0,
+    "height": 383,
+    "width": 645,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Complaints"
+                    }
+                  },
+                  "Property": "Problem"
+                }
+              },
+              "queryRef": "Complaints.Problem",
+              "nativeQueryRef": "Problem",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Check complaints"
+                }
+              },
+              "queryRef": "_Measures.Check complaints",
+              "nativeQueryRef": "Check complaints"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Check share %"
+                }
+              },
+              "queryRef": "_Measures.Check share %",
+              "nativeQueryRef": "Check share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Check growth %"
+                }
+              },
+              "queryRef": "_Measures.Check growth %",
+              "nativeQueryRef": "Check growth %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Passes both"
+                }
+              },
+              "queryRef": "_Measures.Passes both",
+              "nativeQueryRef": "Passes both"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Is pick"
+                }
+              },
+              "queryRef": "_Measures.Is pick",
+              "nativeQueryRef": "Is pick"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2d78633d030d89879c3e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Complaints"
+              }
+            },
+            "Property": "Problem"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f1d9fd78a9b010b9ff0e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Check complaints"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5adda63b3ff365b5dfda",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Check share %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d54d7c31e9413bddba1e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Check growth %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ebe6bc844858a020621c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Passes both"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cf0a383fb3e8ca6fcb02",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Is pick"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

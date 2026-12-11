@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "wallet-complaints"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "451eac58-fe15-468c-8e1f-6a603fc98cf4"
+  }
+}

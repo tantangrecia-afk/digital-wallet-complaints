@@ -1,0 +1,32 @@
+table Check
+	lineageTag: 06de08ab-c905-44b6-a215-d9218f0bb4e6
+
+	column Check
+		dataType: string
+		lineageTag: bfe34095-38bf-4bc3-a3bc-f5073f72379a
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dac0be9-911d-4640-a23d-abc9950b104e
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Check = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcszJUcjNzyvJKFbSUTJUitWJVgrPLMnILy1R8ErMK00sqgSKG6GIByRWBiTmKKgpOOXkJ2cDpY2VYmMB", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Check = _t, Order = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Check", type text}, {"Order", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+

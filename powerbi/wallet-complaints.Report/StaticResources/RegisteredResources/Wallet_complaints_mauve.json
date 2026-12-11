@@ -1,0 +1,23 @@
+{
+  "name": "Wallet complaints (mauve)",
+  "dataColors": [
+    "#A6808C",
+    "#565264",
+    "#CCB7AE",
+    "#706677",
+    "#D6CFCB"
+  ],
+  "foreground": "#565264",
+  "foregroundNeutralSecondary": "#706677",
+  "foregroundNeutralTertiary": "#A6808C",
+  "background": "#FFFFFF",
+  "backgroundLight": "#D6CFCB",
+  "backgroundNeutral": "#CCB7AE",
+  "tableAccent": "#A6808C",
+  "good": "#A6808C",
+  "neutral": "#CCB7AE",
+  "bad": "#565264",
+  "maximum": "#565264",
+  "center": "#A6808C",
+  "minimum": "#D6CFCB"
+}

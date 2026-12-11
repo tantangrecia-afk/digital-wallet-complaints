@@ -1,0 +1,43 @@
+table Calendar
+	lineageTag: 984a0f42-b961-4794-9926-188111840e9d
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 1b386164-0276-4666-a411-6a1e0e9eb6f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: cbda56d2-e713-4e2b-bda6-245ee22a5c58
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month number'
+		formatString: 0
+		lineageTag: 817d8b1e-37fb-4dd3-ad2b-0a0667380109
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month number]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2023, 12, 1 ), DATE ( 2026, 10, 31 ) ),
+				    "Month", FORMAT ( [Date], "yyyy-mm" ),
+				    "Month number", MONTH ( [Date] )
+				)
+
+	annotation PBI_Id = 44dbe05cf534461c9e23d1335de7f6f1
+
