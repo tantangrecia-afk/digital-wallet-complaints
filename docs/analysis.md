@@ -15,6 +15,7 @@ To answer the following questions that will help the support team:
 - **View:** `wallet_complaints_analysis` (5 columns)
 - **Latest year:** November 2025 to October 2026
 - **Year before:** November 2024 to October 2025
+- **Metrics** (defined in `metrics.md`): [M1] complaint count, [M2] share, [M3] growth, [M4] money-back rate
 
 ---
 
@@ -34,7 +35,7 @@ To answer the following questions that will help the support team:
 
 * Most common problem is "Unauthorized transactions or other transaction problem" with 7242 complaints.
 * The top four problems have 19,431 complaints together, while the other five have 378 or fewer each.
-* There are 4 problems that are big, which are 10% or more, and these are "Unauthorized transactions or other transaction problem", "Fraud or scam", "Trouble accessing funds in your mobile or digital wallet", and "Managing, opening, or closing your mobile wallet account". Together they make up 94.3% of complaints.
+* There are 4 problems that are big, which are 10% or more, and these are "Unauthorized transactions or other transaction problem", "Fraud or scam", "Trouble accessing funds in your mobile or digital wallet", and "Managing, opening, or closing your mobile wallet account". Together they make up 94.3% of complaints (from unrounded counts).
 
 ---
 
@@ -58,9 +59,10 @@ To answer the following questions that will help the support team:
 
 * All four big problems grew by more than 10%: Managing, opening, or closing account (+76.0%), Trouble accessing funds (+55.5%), Unauthorized transactions (+42.6%), and Fraud or scam (+16.6%).
 * Overdraft, savings, or rewards features grew the most (+126.0%), but its numerical value is still quite small compared to the top movers we have.
-* Confusing or missing disclosures (−47.7%) and Confusing or misleading advertising (−13.7%) fell with all months, but the drop comes from the January 2025 spike.
+* Confusing or missing disclosures (−47.7%) and Confusing or misleading advertising (−13.7%) fell with all months, but most of the drop comes from the January 2025 spike.
+* The January 2025 spike is mostly two companies: Block (1,529 complaints that month) and Early Warning Services (1,019), against about 120 and 20 in a usual 2024 month. Block stayed higher afterwards (about 516 a month from February to October 2025), so part of the growth is a step up that started in January 2025.
 * Without January, all four big problems still grew by more than 10%, and Unauthorized transactions grew even faster (+76.4%), so the answer that we had still holds.
-* Without January, Confusing or missing disclosures (+10.2%) and Confusing or misleading advertising (+37.7%) grew instead of shrinking, so their drop came from the January 2025 spike, not a real decline.
+* Without January, Confusing or missing disclosures (+10.2%) and Confusing or misleading advertising (+37.7%) grew instead of shrinking, so most of their drop comes from the January 2025 spike (Early Warning Services had 263 disclosure complaints that month).
 
 ---
 
@@ -95,9 +97,11 @@ To answer the following questions that will help the support team:
 
 ![Top 5 companies by complaints](../images/04-q4-top-companies.png)
 
-3. I reran the growth and share without PayPal and Block using `WHERE company NOT IN (...)`, and added the share with `SUM(COUNT(...)) OVER ()` for the latest year only, then applied the decision rule again.
+3. I reran the growth and share without PayPal and Block using `WHERE company NOT IN (...)`, and added the share with `SUM(COUNT(...)) OVER ()` for the latest year only, then applied the decision rule again. Each check (without January, without the top two companies) was run on its own, not combined.
 
 ![Growth and share without the top two companies](../images/04-q4-growth-no-top2.png)
+
+Note: in this table Overdraft, savings, or rewards features has only 27 complaints in the previous year (under 30), so its growth % is not reliable and I don't use it.
 
 ### What I found
 
@@ -124,6 +128,7 @@ To answer the following questions that will help the support team:
 * These are complaints sent to the CFPB, not all wallet users, so we can't say how common a problem is among all users, only among people who complained.
 * PayPal and Block have 75.4% of the complaints, so their problems shape the overall answer, and the other wallets can look different.
 * "Closed with monetary relief" is reported by the company, so we can't be sure the money was really returned, or how much.
-* January 2025 had an unusual spike (about 3,455 complaints vs about 1,000 a month), and the data doesn't say why.
+* January 2025 had an unusual spike (about 3,455 complaints, against about 500 to 630 in the two months before and about 1,000 to 1,350 in the months after), and the data doesn't say why.
+* Money-back rates are a snapshot of the data downloaded on 2026-12-07. Open cases (254, mostly October 2026) may later close with or without money.
 * November 2026 was left out because it was not fully published yet, so it only covers until October 2026.
 * The reasons in my findings ("one possible reason (not tested)") are my best guesses, because complaint counts show what happened, not why it happened.
