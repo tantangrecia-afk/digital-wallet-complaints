@@ -6,9 +6,7 @@ assumptions.md
 0*-*.md
 01-problem.snapshot.md
 actions.md
-brief.md
 PORTFOLIO.md
-results/
 # Secrets and local files
 .env
 *.cnf

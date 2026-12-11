@@ -1,0 +1,13 @@
+check,problem,latest_complaints,share_pct,growth_pct,passes_both_tests,pick
+All months,Unauthorized transactions,7242,35.2,42.6,yes,PICK
+All months,Fraud or scam,5311,25.8,16.6,yes,
+All months,Trouble accessing funds,4210,20.4,55.5,yes,
+All months,Managing/opening/closing account,2668,13.0,76.0,yes,
+Without January,Unauthorized transactions,6645,35.4,76.4,yes,PICK
+Without January,Fraud or scam,4879,26.0,39.2,yes,
+Without January,Trouble accessing funds,3760,20.0,54.5,yes,
+Without January,Managing/opening/closing account,2455,13.1,81.3,yes,
+Without PayPal and Block,Unauthorized transactions,1602,31.6,0.8,no,
+Without PayPal and Block,Fraud or scam,2076,41.0,0.8,no,
+Without PayPal and Block,Trouble accessing funds,746,14.7,14.9,yes,PICK
+Without PayPal and Block,Managing/opening/closing account,353,7.0,16.1,no,
